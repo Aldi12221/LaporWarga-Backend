@@ -1,7 +1,6 @@
 import { Router } from "express";
 
 import { authenticate } from "../../middlewares/auth.middleware.js";
-import upload from "../../middlewares/upload.middleware.js";
 
 import {
   createReportHandler,
@@ -10,7 +9,11 @@ import {
   updateReportHandler,
   deleteReportHandler,
    uploadReportPhotoHandler,
+   
 } from "./report.controller.js";
+import upload, {
+  handleUploadError,
+} from "../../middlewares/upload.middleware.js";
 
 const router = Router();
 
@@ -23,6 +26,7 @@ router.post("/", createReportHandler);
 router.post(
   "/:id/photo",
   upload.single("photo"),
+  handleUploadError,
   uploadReportPhotoHandler
 );
 // Mengambil daftar laporan milik sendiri
